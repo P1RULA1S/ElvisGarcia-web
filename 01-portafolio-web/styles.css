@@ -181,7 +181,7 @@ button, input, textarea { font: inherit; }
 .project-arrow { position: relative; right: auto; bottom: auto; margin-left: auto; flex: 0 0 10px; color: var(--accent); }
 .project-card:hover .project-preview, .project-card:focus-visible .project-preview { position: absolute; inset: 0; height: 100%; flex-basis: 100%; z-index: 0; }
 .project-card:hover .project-preview::after, .project-card:focus-visible .project-preview::after { opacity: .94; }
-.project-card:hover .project-preview-image, .project-card:focus-visible .project-preview-image { transform: scale(1.045); filter: brightness(.86); }
+.project-card:hover .project-preview-image, .project-card:focus-visible .project-preview-image { object-fit: contain; object-position: center; background: var(--bg-surface); transform: scale(1.01); filter: brightness(.86); }
 
 .skills-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
 .skill-card { border: 1px solid var(--border-subtle); border-radius: 7px; padding: 17px; background: var(--bg-surface); box-shadow: var(--card-shadow); }
