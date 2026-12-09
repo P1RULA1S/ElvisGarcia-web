@@ -162,13 +162,26 @@ button, input, textarea { font: inherit; }
 
 
 .project-grid { display: grid; grid-template-columns: 1fr; gap: 13px; }
-.project-card { min-height: 204px; border: 1px solid var(--border-subtle); border-radius: 8px; padding: 21px; background: var(--bg-surface); box-shadow: var(--card-shadow); position: relative; overflow: hidden; transition: border-color .2s, transform .2s, box-shadow .2s; }
+.project-card { display: flex; flex-direction: column; min-height: 350px; border: 1px solid var(--border-subtle); border-radius: 8px; padding: 0; background: var(--bg-surface); box-shadow: var(--card-shadow); position: relative; overflow: hidden; color: inherit; text-decoration: none; transition: border-color .2s, transform .2s, box-shadow .2s; }
 .project-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+.project-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.project-preview { height: 164px; flex: 0 0 164px; position: relative; overflow: hidden; background: var(--bg-surface-elevated); transition: height .35s ease, flex-basis .35s ease; }
+.project-preview::after { content: ''; position: absolute; inset: 0; opacity: 0; pointer-events: none; background: linear-gradient(180deg, transparent 12%, var(--bg-main) 100%); transition: opacity .25s ease; }
+.project-preview-image { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform .5s ease, filter .35s ease; }
+.project-preview-unavailable { display: grid; place-items: center; background: linear-gradient(135deg, var(--bg-surface-elevated), var(--bg-surface)); }
+.project-preview-unavailable::before { content: 'BEAUTY LUMINA'; position: absolute; top: 23px; left: 22px; color: var(--accent); font: 9px var(--mono); letter-spacing: .16em; }
+.project-preview-fallback { border: 1px solid var(--border-subtle); border-radius: 999px; padding: 10px 14px; color: var(--text-secondary); font: 10px var(--mono); }
+.project-card-content { display: flex; flex: 1; flex-direction: column; padding: 15px 19px 18px; position: relative; z-index: 1; }
+.project-meta { display: flex; align-items: center; justify-content: space-between; gap: 9px; margin-bottom: 12px; }
 .project-index { font: 10px var(--mono); color: var(--text-secondary); }
-.project-state { float: right; font: 8px var(--mono); color: var(--text-secondary); border: 1px solid var(--border-subtle); background: var(--bg-surface-elevated); border-radius: 20px; padding: 6px 8px; }
-.project-card h3 { font-size: 17px; margin: 27px 0 8px; font-weight: 500; color: var(--text-primary); }
+.project-state { font: 8px var(--mono); color: var(--text-secondary); border: 1px solid var(--border-subtle); background: var(--bg-surface-elevated); border-radius: 20px; padding: 6px 8px; text-align: right; }
+.project-card h3 { font-size: 16px; margin: 0 0 8px; font-weight: 500; color: var(--text-primary); }
 .project-card p { font-size: 11px; color: var(--text-secondary); line-height: 1.7; margin: 0; }
-.project-arrow { position: absolute; right: 19px; bottom: 17px; color: var(--accent); font-size: 16px; }
+.project-card-action { display: flex; align-items: center; gap: 12px; margin-top: auto; padding-top: 15px; color: var(--accent); font: 9px var(--mono); letter-spacing: .04em; }
+.project-arrow { position: relative; right: auto; bottom: auto; margin-left: auto; flex: 0 0 10px; color: var(--accent); }
+.project-card:hover .project-preview, .project-card:focus-visible .project-preview { position: absolute; inset: 0; height: 100%; flex-basis: 100%; z-index: 0; }
+.project-card:hover .project-preview::after, .project-card:focus-visible .project-preview::after { opacity: .94; }
+.project-card:hover .project-preview-image, .project-card:focus-visible .project-preview-image { transform: scale(1.045); filter: brightness(.86); }
 
 .skills-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
 .skill-card { border: 1px solid var(--border-subtle); border-radius: 7px; padding: 17px; background: var(--bg-surface); box-shadow: var(--card-shadow); }

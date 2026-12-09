@@ -1,5 +1,5 @@
 export const projects = [
-  { number: '01', title: 'Proyecto destacado', description: 'Espacio reservado para presentar un proyecto real, su contexto y los resultados obtenidos.', status: 'En desarrollo / Próximamente' },
-  { number: '02', title: 'Proyecto destacado', description: 'Espacio reservado para presentar un proyecto real, su contexto y los resultados obtenidos.', status: 'En desarrollo / Próximamente' },
-  { number: '03', title: 'Proyecto destacado', description: 'Espacio reservado para presentar un proyecto real, su contexto y los resultados obtenidos.', status: 'En desarrollo / Próximamente' }
+  { number: '01', title: 'Nexo RH — Talento humano', description: 'Demo pública interactiva con seis módulos, actividades guardadas en el navegador y descarga de reportes. Usa datos ficticios; no ingreses información personal.', status: 'Demo pública · Datos ficticios', url: 'https://nexo-rh-demo-sigma.vercel.app', preview: '/project-previews/nexo-rh.png' },
+  { number: '02', title: 'Lazo Canino — Adiestramiento', description: 'Sitio responsive con cursos filtrables, artículos y contacto. Ubicación, horarios, métricas y testimonios son referenciales; el formulario aún no envía mensajes.', status: 'Demo pública · Datos de muestra', url: 'https://02-escuela-canina-web.vercel.app', preview: '/project-previews/lazo-canino.png' },
+  { number: '03', title: 'Beauty Lumina — Sitio web', description: 'Sitio público de Beauty Lumina, publicado en Google Sites.', status: 'Sitio público · Google Sites', url: 'https://sites.google.com/view/beautylumina/full-page-embed?authuser=0' }
 ];

@@ -38,8 +38,35 @@ function renderProfile() {
 function renderProjects() {
   const grid = byId('project-grid');
   projects.forEach((project) => {
-    const card = node('article', 'project-card');
-    card.append(node('span', 'project-index', project.number), node('span', 'project-state', project.status), node('h3', '', project.title), node('p', '', project.description), node('span', 'project-arrow'));
+    const card = node(project.url ? 'a' : 'article', 'project-card');
+    if (project.url) {
+      card.setAttribute('href', project.url);
+      card.setAttribute('target', '_blank');
+      card.setAttribute('rel', 'noopener noreferrer');
+      card.setAttribute('aria-label', `Abrir demo de ${project.title} en una nueva pestaña`);
+    }
+
+    const preview = node('div', `project-preview${project.preview ? '' : ' project-preview-unavailable'}`);
+    if (project.preview) {
+      const image = node('img', 'project-preview-image');
+      image.src = project.preview;
+      image.alt = `Captura de pantalla de ${project.title}`;
+      image.loading = 'lazy';
+      image.decoding = 'async';
+      preview.append(image);
+    } else {
+      preview.append(node('span', 'project-preview-fallback', 'Vista previa no disponible'));
+    }
+
+    const content = node('div', 'project-card-content');
+    const meta = node('div', 'project-meta');
+    meta.append(node('span', 'project-index', project.number), node('span', 'project-state', project.status));
+    content.append(meta, node('h3', '', project.title), node('p', '', project.description));
+
+    const action = node('span', 'project-card-action', 'Abrir proyecto');
+    action.append(node('span', 'project-arrow'));
+    content.append(action);
+    card.append(preview, content);
     grid.append(card);
   });
 }
